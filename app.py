@@ -227,6 +227,7 @@ import json
 import streamlit as st
 import pandas as pd
 import db
+import logging
 
 db.init_db()
 st.set_page_config(page_title="Cricket Score Recorder", page_icon="🏏", layout="wide")
@@ -352,6 +353,7 @@ def render_match_summary(match):
 
 with st.sidebar:
     st.title("🏏 Cricket Score Recorder")
+    logging.info("App Started......")
     st.caption("Manage matches, record balls, and view analytics.")
     with st.expander("➕ New Match", expanded=True):
         total_overs = st.number_input("Total Overs per side", min_value=1, max_value=50, value=10, step=1)
